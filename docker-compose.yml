@@ -1,0 +1,22 @@
+services:
+  mlflow:
+    image: python:3.11-slim
+    container_name: waste_mlflow
+    working_dir: /mlflow
+    command: >
+      sh -c "pip install mlflow &&
+             mlflow server
+             --host 0.0.0.0
+             --port 5000
+             --backend-store-uri sqlite:////mlflow/mlflow.db
+             --default-artifact-root /mlflow/artifacts"
+    ports:
+      - "5000:5000"
+    volumes:
+      - ./mlruns:/mlflow
+    networks:
+      - waste_network
+
+networks:
+  waste_network:
+    driver: bridge

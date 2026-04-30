@@ -1,0 +1,15 @@
+fastapi
+uvicorn
+python-multipart
+pydantic
+pillow
+mlflow
+pandas
+numpy
+streamlit
+requests
+folium
+streamlit-folium
+prometheus-client
+pytest
+httpx
