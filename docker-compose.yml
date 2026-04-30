@@ -41,7 +41,33 @@ services:
       - mlflow
     networks:
       - waste_network
+  airflow:
+    image: apache/airflow:2.9.1
+    container_name: waste_airflow
+    environment:
+      - AIRFLOW__CORE__EXECUTOR=SequentialExecutor
+      - AIRFLOW__CORE__LOAD_EXAMPLES=False
+      - AIRFLOW__WEBSERVER__SECRET_KEY=waste_secret_key
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./dags:/opt/airflow/dags
+      - ./data:/opt/airflow/data
+    command: >
+      bash -c "airflow db migrate &&
+               airflow users create
+               --username admin
+               --password admin
+               --firstname admin
+               --lastname admin
+               --role Admin
+               --email admin@example.com || true &&
+               airflow scheduler &
+               airflow webserver"
+    networks:
+      - waste_network
 
 networks:
   waste_network:
     driver: bridge
+
