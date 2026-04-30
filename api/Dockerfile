@@ -6,6 +6,7 @@ COPY requirements.txt /app/requirements.txt
 RUN pip install --no-cache-dir -r requirements.txt
 
 COPY api /app/api
+COPY tests /app/tests
 
 EXPOSE 8000
 
