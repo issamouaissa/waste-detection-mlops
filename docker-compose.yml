@@ -41,6 +41,19 @@ services:
       - mlflow
     networks:
       - waste_network
+
+  streamlit:
+    build:
+      context: .
+      dockerfile: app/Dockerfile
+    container_name: waste_streamlit
+    ports:
+      - "8501:8501"
+    depends_on:
+      - api
+    networks:
+      - waste_network
+
   airflow:
     image: apache/airflow:2.9.1
     container_name: waste_airflow
@@ -70,4 +83,3 @@ services:
 networks:
   waste_network:
     driver: bridge
-
