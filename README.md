@@ -149,3 +149,4 @@ http://127.0.0.1:8501
 - Stockage des résultats  
 - Visualisation sur carte  
 - Historique des détections  
+"# waste-detection-mlops" 
